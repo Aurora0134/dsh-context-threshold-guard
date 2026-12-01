@@ -21,16 +21,16 @@
 
 ## 安装
 
-本插件尚未发布到 npm，请从本地检出目录安装。将包加入某个配置档案（profile）的 bundle 列表，并在该档案的 `node_modules` 中以 `link:` 依赖方式链接本包：
+已发布到 npm。将包加入某个配置档案（profile）的 bundle 列表，并在该档案中作为普通依赖安装：
 
 ```json
 {
   "dsh": { "profile": { "bundles": ["dsh-context-threshold-guard"] } },
-  "dependencies": { "dsh-context-threshold-guard": "link:/path/to/dsh-context-guard" }
+  "dependencies": { "dsh-context-threshold-guard": "^0.3.1" }
 }
 ```
 
-将 `/path/to/dsh-context-guard` 替换为本插件检出目录在你机器上的位置。bundle 进入档案后，“上下文”控件会出现在输入框工具栏中，设置页也会显示对应入口。
+bundle 进入档案后，“上下文”控件会出现在输入框工具栏中，设置页也会显示对应入口。
 
 ## 配置
 

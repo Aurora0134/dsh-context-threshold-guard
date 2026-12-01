@@ -1,6 +1,6 @@
 {
   "name": "dsh-context-threshold-guard",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "private": false,
   "type": "module",
   "description": "A user-set context threshold for DeepSeek Harness conversations: older history is compacted once the session passes it.",
@@ -35,5 +35,13 @@
     "node": ">=24.9.0"
   },
   "author": "dsh-context-threshold-guard contributors",
-  "license": "MIT"
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Aurora0134/dsh-context-threshold-guard.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Aurora0134/dsh-context-threshold-guard/issues"
+  },
+  "homepage": "https://github.com/Aurora0134/dsh-context-threshold-guard#readme"
 }
