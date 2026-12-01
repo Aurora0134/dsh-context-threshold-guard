@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Context threshold",
+    "description": "A user-set context threshold: once a session passes it, older history is compacted and the current turn continues.",
+    "detail": "docs/DETAIL.en.md"
+  }
+}

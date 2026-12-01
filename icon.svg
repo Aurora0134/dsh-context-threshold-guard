@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Context threshold">
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="#eef4ff"/>
+  <rect x="12" y="20" width="40" height="8" rx="4" fill="#d0d7de"/>
+  <rect x="12" y="20" width="17" height="8" rx="4" fill="#2563eb"/>
+  <rect x="29" y="15" width="2.4" height="18" rx="1.2" fill="#e0913c"/>
+  <rect x="16" y="38" width="22" height="10" rx="4" fill="#ffffff" stroke="#2563eb" stroke-width="1.8"/>
+  <rect x="22" y="44" width="26" height="10" rx="4" fill="#ffffff" stroke="#d0d7de" stroke-width="1.8"/>
+</svg>

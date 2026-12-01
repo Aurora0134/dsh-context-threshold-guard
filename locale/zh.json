@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "上下文阈值",
+    "description": "为会话提供可自定义的上下文阈值：超过后较早历史会自动压缩，当前回合继续。",
+    "detail": "docs/DETAIL.md"
+  }
+}
