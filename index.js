@@ -8,8 +8,8 @@
  * shipped policy keeps priority: when the official pressure trigger already
  * owns the decision, this plugin yields.
  *
- * The switch is a volatile Config field: a settings write commits the new
- * value into this plugin's running references without remounting it, so
+ * The capability gate is a volatile Config field: a settings write commits the
+ * new value into this plugin's running references without remounting it, so
  * every reader below asks for the current value instead of caching one at
  * apply time.
  *
@@ -44,8 +44,8 @@ function harnessRoots() {
  *
  * A profile bundle resolves bare specifiers from its own directory, which has
  * no access to the shipped packages, so the input validation schema is required
- * from the installation anchor instead. Without it the plugin still runs, but
- * on the default switch and without a settings entry.
+ * from the installation anchor instead. Without it the plugin still runs with
+ * the capability enabled by default and without a settings entry.
  * @returns {object | undefined} the schemastery factory.
  */
 function schemaFactory() {
@@ -133,7 +133,7 @@ function readField(config, field) {
 }
 
 /**
- * One boolean switch, defaulting to on.
+ * One boolean capability gate, defaulting to on.
  * @param {object | undefined} config - resolved plugin config.
  * @param {string} field - Config field name.
  * @returns {boolean} whether the capability is on.
@@ -452,7 +452,7 @@ export function apply(ctx, config = {}) {
   }
 
   if (z === undefined) {
-    warn('dsh-context-threshold-guard: the settings schema could not be loaded from the installation; the switch keeps its default')
+    warn('dsh-context-threshold-guard: the settings schema could not be loaded from the installation; the capability keeps its default')
   }
 
   // Pricing needs the shared meter; the capacity lookup needs the LLM registry.
@@ -472,7 +472,8 @@ export function apply(ctx, config = {}) {
     })
   })
 
-  // A client that ships its own settings page opts out of the generated form.
+  // Keep the generated settings form off: the composer is this plugin's only
+  // settings surface, so the removed capability switch must not reappear.
   ctx.inject(['settings'], (child) => {
     child.effect(() => child.settings.configure({ auto: false }, ctx.fiber), 'dsh-context-threshold-guard: settings presentation')
   })

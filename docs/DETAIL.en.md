@@ -1,7 +1,6 @@
 # Context threshold
 
-This plugin gives the conversation a user-set context threshold, with one
-switch that applies immediately.
+This plugin gives the conversation a user-set context threshold.
 
 ## What it does
 
@@ -25,15 +24,13 @@ switch that applies immediately.
 
 ## How to use
 
-Open Settings → Context threshold; the switch controls the capability. The
-same page is reachable from this plugin's entry in the Plugins sidebar.
-
-A change applies immediately: with the switch off, the Context control
-leaves the composer and compaction no longer triggers at the manual
-threshold.
+Open the Context control in the composer to adjust the threshold and keep
+ratio. The plugin is enabled by default, and changes apply immediately.
 
 The threshold can also be fixed in the profile's patch layer; see the
 configuration table in the README.
+To turn the capability off there, set `contextThreshold` to `false`; Settings
+has no switch for it.
 
 ## Boundaries
 

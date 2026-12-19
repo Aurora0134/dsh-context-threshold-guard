@@ -1,7 +1,6 @@
 /**
- * Browser half of `dsh-context-threshold-guard`: the composer control that sets the
- * context threshold and its retained-tail cap, and the settings page switch
- * for the capability.
+ * Browser half of `dsh-context-threshold-guard`: the composer control that sets
+ * the context threshold and its retained-tail cap.
  *
  * Host contract this file depends on (all read from the installed Harness):
  *  - `window.__ModuleLoader__.load({ id, factory })`; `id` must equal the
@@ -10,9 +9,6 @@
  *    `react-dom` are the only modules used here.
  *  - `ctx.slots.inject(name, () => ctx.slots.register(...))` waits for the
  *    owning declaration and disposes with this plugin.
- *  - `settings.section` options carry `id`, `order`, `label` and `locale`; the
- *    owner props supply `close`. The settings shell also shows this entry on
- *    the Plugins page for the bundle that registered it.
  *  - `conversation.input.right` owner props supply `useProjection`.
  *  - `ctx.configForms.get(entryId)` returns the shared form: `getSnapshot`,
  *    `subscribe`, `set`. The form's snapshot carries the namespace's resolved
@@ -20,10 +16,9 @@
  *  - `ctx.locale.register(ns, { zh, en })` / `ctx.locale.bind(ns)`; a
  *    registration's `locale` option supplies the re-rendering `t` seat.
  *
- * Class prefixes map to one surface each: `cgs-` settings page, `cg-` composer
- * control. No Harness Client package is imported: primitives change without
- * notice and a throwing component blanks the whole slot entry, so the section,
- * the control, and their styles are self-contained.
+ * Class prefix `cg-` belongs to the composer control. No Harness Client package
+ * is imported: primitives change without notice and a throwing component
+ * blanks the whole slot entry, so the control and its styles are self-contained.
  */
 window.__ModuleLoader__.load({
   id: 'dsh-context-threshold-guard',
@@ -45,7 +40,6 @@ window.__ModuleLoader__.load({
     const NS = 'dsh-context-threshold-guard'
     const ENTRY_ID = 'dsh-context-threshold-guard'
 
-    const SETTINGS_SLOT = 'settings.section'
     const COMPOSER_SLOT = 'conversation.input.right'
 
     /** Threshold assumed when the settings namespace reports none. */
@@ -64,9 +58,6 @@ window.__ModuleLoader__.load({
 
     /** The shipped backend's default verbatim tail as a share of the window. */
     const BACKEND_RETAIN_RATIO = 0.16
-
-    /** The one capability, on the settings page. */
-    const FEATURES = ['contextThreshold']
 
     const zh = {
       // Composer control
@@ -92,14 +83,6 @@ window.__ModuleLoader__.load({
       estimateNoWindow: '模型窗口未知：单次压缩约 {pct}%，为按保留比例的估算值',
       estimateNote: '估算值，实际保留量会随摘要大小和压缩范围变化',
 
-      // Settings page
-      nav: '上下文阈值',
-      'setting.title': '上下文阈值',
-      'setting.loading': '正在读取设置…',
-      'setting.readOnly': '当前配置文件只读，开关暂不可更改。',
-      'setting.saveFailed': '开关未能保存，已恢复原值。',
-      'feature.contextThreshold': '上下文阈值',
-      'feature.contextThreshold.description': '会话超过设定阈值后，较早的历史会自动压缩，当前回合继续。阈值可在输入框工具行的「上下文」控件中调整。保留比例同样在输入框工具行的「上下文」控件中调整。',
     }
     const en = {
       // Composer control
@@ -125,41 +108,8 @@ window.__ModuleLoader__.load({
       estimateNoWindow: 'Model window unknown: ~{pct}% removed per pass is an estimate by keep ratio',
       estimateNote: 'Estimate; the actual retained amount varies with summary size and compaction range',
 
-      // Settings page
-      nav: 'Context threshold',
-      'setting.title': 'Context threshold',
-      'setting.loading': 'Reading settings…',
-      'setting.readOnly': 'This configuration file is read-only, so the switch cannot change.',
-      'setting.saveFailed': 'The switch did not save; the previous value is back.',
-      'feature.contextThreshold': 'Context threshold',
-      'feature.contextThreshold.description': 'Once a session passes the threshold you set, older history is compacted and the current turn continues. Adjust it from the Context control in the composer. The keep ratio is adjusted from the same Context control.',
     }
     const CSS = [
-      // ---- settings page -----------------------------------------------------
-      '.cgs-section{display:flex;flex-direction:column;gap:6px;max-width:640px;color:var(--dsw-alias-label-primary)}',
-      '.cgs-title{margin:0;font-size:18px;line-height:26px;font-weight:600}',
-      '.cgs-note{margin:0;color:var(--dsw-alias-label-caption);font-size:12px;line-height:18px}',
-      '.cgs-list{display:flex;flex-direction:column;margin:4px 0 0;padding:0;list-style:none}',
-      '.cgs-row{display:flex;align-items:flex-start;justify-content:space-between;gap:24px;padding:16px 0;',
-      'border-bottom:.5px solid var(--dsw-alias-border-l2)}',
-      '.cgs-row:last-child{border-bottom:0}',
-      '.cgs-copy{display:flex;flex-direction:column;gap:4px;min-width:0}',
-      '.cgs-label{font-size:14px;line-height:20px;font-weight:500}',
-      '.cgs-desc{font-size:12px;line-height:18px;color:var(--dsw-alias-label-secondary)}',
-      '.cgs-error{font-size:12px;line-height:18px;color:var(--dsw-alias-state-error-primary)}',
-      '.cgs-switch{box-sizing:border-box;position:relative;flex:0 0 auto;width:36px;height:20px;padding:2px;',
-      'border:0;border-radius:999px;background:var(--dsw-alias-border-l3);cursor:pointer}',
-      '.cgs-switch[aria-checked="true"]{background:var(--dsw-alias-brand-primary)}',
-      '.cgs-switch:disabled{cursor:default;opacity:.5}',
-      '.cgs-switch:focus-visible{outline:var(--dsw-focus-ring-width) solid var(--dsw-focus-ring-color, var(--dsw-alias-state-business-primary));',
-      'outline-offset:2px}',
-      '.cgs-thumb{display:block;width:16px;height:16px;border-radius:50%;',
-      'background:var(--dsw-alias-label-primary-foreground);transition:transform 120ms ease}',
-      '.cgs-switch[aria-checked="false"] .cgs-thumb{background:var(--dsw-alias-switch-thumb)}',
-      '.cgs-switch[aria-checked="true"] .cgs-thumb{transform:translateX(16px)}',
-      '@media (prefers-reduced-motion:reduce){.cgs-thumb{transition:none}}',
-      '@media (max-width:560px){.cgs-row{flex-direction:column;align-items:stretch;gap:10px}.cgs-switch{align-self:flex-start}}',
-
       // ---- composer control --------------------------------------------------
       '.cg-trigger { display: flex; align-items: center; height: 28px; padding: 0 8px; border: none; border-radius: var(--dsw-radius-sm, 8px); background: transparent; color: var(--dsw-alias-label-secondary); font-family: inherit; font-size: 13px; line-height: 20px; white-space: nowrap; cursor: pointer; }',
       '@media (hover: hover) { .cg-trigger:hover { background: var(--dsw-alias-interactive-bg-hover); } }',
@@ -208,7 +158,7 @@ window.__ModuleLoader__.load({
     // -------------------------------------------------------------------------
 
     /**
-     * The plugin's volatile Config as both surfaces see it: one derived
+     * The plugin's volatile Config as the composer control sees it: one derived
      * snapshot, one subscribe path, and writes that go through the shared form
      * so revisions cannot race each other.
      * @param {object} forms - the shared `configForms` service.
@@ -382,92 +332,6 @@ window.__ModuleLoader__.load({
     /** Share of the firing point one retained budget leaves behind. */
     function removedPct(retain, fireAt) {
       return Math.max(0, Math.min(100, Math.round(100 * (1 - retain / fireAt))))
-    }
-
-    // -------------------------------------------------------------------------
-    // Settings page
-    // -------------------------------------------------------------------------
-
-    /** The switch: a capsule track with one thumb, keyed off `aria-checked`. */
-    function Switch(props) {
-      return h('button', {
-        type: 'button',
-        role: 'switch',
-        className: 'cgs-switch',
-        'aria-checked': props.checked ? 'true' : 'false',
-        'aria-label': props.label,
-        'aria-describedby': props.describedBy,
-        title: props.title,
-        disabled: props.disabled ? true : undefined,
-        onClick: () => { props.onToggle(props.checked !== true) },
-      }, h('span', { className: 'cgs-thumb', 'aria-hidden': true }))
-    }
-
-    /** One capability row: name, description, and its switch. */
-    function FeatureRow(props) {
-      const t = props.t
-      const field = props.field
-      const labelId = 'cgs-label-' + field
-      const descId = 'cgs-desc-' + field
-      return h('li', { className: 'cgs-row', 'data-feature': field },
-        h('div', { className: 'cgs-copy' },
-          h('div', { className: 'cgs-label', id: labelId }, t('feature.' + field)),
-          h('div', { className: 'cgs-desc', id: descId }, t('feature.' + field + '.description')),
-          props.failed ? h('div', { className: 'cgs-error', role: 'alert' }, t('setting.saveFailed')) : null),
-        h(Switch, {
-          checked: props.checked,
-          label: t('feature.' + field),
-          describedBy: descId,
-          disabled: props.disabled,
-          onToggle: props.onToggle,
-          title: props.lockReason,
-        }))
-    }
-
-    /** The settings page: the capability's switch. */
-    function GuardSection(props) {
-      const t = typeof props.t === 'function' ? props.t : (key) => key
-      const store = props.store
-      const snapshot = useSettings(store)
-      const [busy, setBusy] = React.useState(null)
-      const [failed, setFailed] = React.useState(null)
-
-      const ready = snapshot.status === 'ready'
-      const writable = snapshot.writable === true
-      const locked = !ready || !writable || busy !== null
-
-      const toggle = (field, next) => {
-        if (locked) return
-        setBusy(field)
-        setFailed(null)
-        void store.set(field, next)
-          // A transport failure settles like a refusal: the switch is freed
-          // and the failure is shown, never left busy or unhandled.
-          .catch(() => false)
-          .then((accepted) => {
-            setBusy(null)
-            if (accepted !== true) setFailed(field)
-          })
-      }
-
-      return h('section', {
-        className: 'cgs-section',
-        'aria-busy': ready ? 'false' : 'true',
-      },
-        h('h2', { className: 'cgs-title' }, t('setting.title')),
-        ready ? null : h('p', { className: 'cgs-note' }, t('setting.loading')),
-        writable ? null : h('p', { className: 'cgs-note' }, t('setting.readOnly')),
-        h('ul', { className: 'cgs-list' }, FEATURES.map((field) => h(FeatureRow, {
-          key: field,
-          field,
-          t,
-          checked: snapshot[field] === true,
-          failed: failed === field,
-          disabled: locked,
-          lockReason: writable ? undefined : t('setting.readOnly'),
-          onToggle: (next) => { toggle(field, next) },
-        }))),
-      )
     }
 
     // -------------------------------------------------------------------------
@@ -748,8 +612,8 @@ window.__ModuleLoader__.load({
       const confirmed = ready ? snapshot.thresholdTokens : undefined
       const confirmedRatio = ready ? snapshot.retainCapRatio : undefined
       const loading = confirmed === undefined
-      // A read-only profile locks the composer's edits the way it locks the
-      // settings switch: the panel still shows the values; nothing writes.
+      // A read-only profile locks the composer's edits: the panel still shows
+      // the values; nothing writes.
       const locked = loading || !writable
       const shown = preview === undefined ? confirmed : preview
       const shownRatio = ratioPreview === undefined ? confirmedRatio : ratioPreview
@@ -769,8 +633,8 @@ window.__ModuleLoader__.load({
         if (ratioPreview !== undefined && confirmedRatio === ratioPreview) setRatioPreview(undefined)
       }, [ratioPreview, confirmedRatio])
 
-      // The capability can be turned off while its panel is open in another tab,
-      // or from the settings page: drop the panel with it.
+      // The capability can be turned off while its panel is open in another tab:
+      // drop the panel with it.
       React.useEffect(() => {
         if (!visible && open) setOpen(false)
       }, [visible, open])
@@ -1073,8 +937,8 @@ window.__ModuleLoader__.load({
         contextWindow,
       }))
 
-      // The switch lives on the settings page: with the capability off, its
-      // control leaves the composer entirely. Hooks above must still run.
+      // With the capability off, its control leaves the composer entirely.
+      // Hooks above must still run.
       if (!visible) return null
 
       return h(React.Fragment, null,
@@ -1115,27 +979,12 @@ window.__ModuleLoader__.load({
       }, 'dsh-context-threshold-guard: dictionaries')
       ctx.effect(installStyles, 'dsh-context-threshold-guard: styles')
 
-      // The settings page and the composer control both edit this plugin's
-      // volatile Config, so they exist only where the settings domain is
-      // composed. Everything else keeps working without it.
+      // The composer control edits this plugin's volatile Config, so it exists
+      // only where the settings domain is composed. Everything else keeps
+      // working without it.
       ctx.inject(['configForms'], function (settingsCtx) {
         const forms = settingsCtx.configForms
         const store = createSettingsStore(forms)
-
-        settingsCtx.effect(function () {
-          return forms.whileServed([ENTRY_ID], function () {
-            return settingsCtx.slots.inject(SETTINGS_SLOT, function () {
-              return settingsCtx.slots.register({
-                name: SETTINGS_SLOT,
-                id: ENTRY_ID,
-                order: 40,
-                label: function () { return settingsCtx.locale.bind(NS)('nav') },
-                locale: NS,
-                inject: function () { return { store: store } },
-              }, GuardSection)
-            })
-          })
-        }, 'dsh-context-threshold-guard: settings page')
 
         settingsCtx.effect(function () {
           return forms.whileServed([ENTRY_ID], function () {
