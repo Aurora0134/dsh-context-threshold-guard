@@ -1,6 +1,6 @@
 {
   "name": "dsh-context-threshold-guard",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "private": false,
   "type": "module",
   "description": "A user-set context threshold for DeepSeek Harness conversations: older history is compacted once the session passes it.",
